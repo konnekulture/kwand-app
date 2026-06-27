@@ -1,0 +1,6 @@
+{
+  "name": "Jay Kwanda App",
+  "description": "A premium creative platform for audio producer, video director, video editor, and VFX artist Jay Kwanda to showcase works and interact with his audience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

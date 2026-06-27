@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information and roles",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique user ID matching their Firebase Auth UID" },
+        "name": { "type": "string", "description": "Display name of the user" },
+        "email": { "type": "string", "description": "Email address of the user" },
+        "profileImage": { "type": "string", "description": "URL to the user's profile picture" },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "Access control role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation timestamp" }
+      },
+      "required": ["id", "name", "email", "role", "createdAt"]
+    },
+    "ContentItem": {
+      "title": "Creative Content",
+      "description": "A single piece of audio, video, VFX, or text post",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier of the content item" },
+        "title": { "type": "string", "description": "Title of the work" },
+        "description": { "type": "string", "description": "Description of the work or caption" },
+        "type": { "type": "string", "enum": ["audio", "video", "post", "vfx"], "description": "Content classification" },
+        "fileURL": { "type": "string", "description": "URL to the media file stored in storage" },
+        "coverURL": { "type": "string", "description": "URL to the cover image or thumbnail" },
+        "isPublic": { "type": "boolean", "description": "Whether the content is visible to standard users" },
+        "allowDownload": { "type": "boolean", "description": "Whether standard users are allowed to download the source file" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["id", "title", "description", "type", "isPublic", "allowDownload", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Direct message or contact query",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier of the message" },
+        "senderId": { "type": "string", "description": "UID of the sender" },
+        "receiverId": { "type": "string", "description": "UID of the receiver (usually Jay Kwanda's UID)" },
+        "message": { "type": "string", "description": "The text content of the message" },
+        "mediaURL": { "type": "string", "description": "Optional URL to attachment" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Message timestamp" }
+      },
+      "required": ["id", "senderId", "receiverId", "message", "createdAt"]
+    },
+    "SocialLink": {
+      "title": "Social Link",
+      "description": "Platform external links for Jay Kwanda",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Platform slug" },
+        "platform": { "type": "string", "description": "Name of the platform (e.g. YouTube, Soundcloud)" },
+        "url": { "type": "string", "description": "Full destination URL" }
+      },
+      "required": ["id", "platform", "url"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User records for permissions and authentication"
+    },
+    "/content/{contentId}": {
+      "schema": "ContentItem",
+      "description": "Collection of creative works published by Jay Kwanda"
+    },
+    "/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages sent to or by Jay Kwanda"
+    },
+    "/socialLinks/{linkId}": {
+      "schema": "SocialLink",
+      "description": "Configurable social media URLs for public footer and contact info"
+    }
+  }
+}
